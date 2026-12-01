@@ -1,45 +1,57 @@
 <section id="anmeldung" class="anmeldung">
   <p class="kennung">Anmeldung · Roundtable 15.12.2026</p>
-  <form class="anmeldung-form" id="anmeldung-form">
+  <form class="anmeldung-form" id="anmeldung-form" action="https://crm.zoho.com/crm/WebToLeadForm" method="POST" accept-charset="UTF-8">
+    <!-- Zoho CRM Webformular "Roundtable 15.12.2026 Anmeldung": diese Felder nicht entfernen -->
+    <input type="hidden" name="xnQsjsdp" value="425d5517276501abda9b9872b5743ef9d489862c59621fcc967a8fd877ab5574">
+    <input type="hidden" name="zc_gad" value="">
+    <input type="hidden" name="xmIwtLD" value="b10611056a9a0aff1332bbc486388f273a517a1c3de03c1cef283bb258d8be52c2b792d453cbf1301e9e07a9bff1c9b0">
+    <input type="hidden" name="actionType" value="TGVhZHM=">
+    <input type="hidden" name="returnURL" value="https://contensi.com/blog/roundtable-storage-security-2026/?angemeldet=1#anmeldung">
+    <input type="hidden" name="Lead Source" value="Internal Seminar">
+    <input type="hidden" name="LEADCF3" value="Roundtable 15.12.2026">
+    <input type="hidden" name="LEADCF4" value="Storage">
+    <input type="hidden" name="LEADCF4" value="Security">
+    <input type="text" name="aG9uZXlwb3Q" value="" tabindex="-1" autocomplete="off" style="display:none">
     <div class="feld-reihe">
-      <label>Vor- und Nachname*<input name="name" required autocomplete="name"></label>
-      <label>Firma*<input name="firma" required autocomplete="organization"></label>
+      <label>Vorname*<input name="First Name" required maxlength="40" autocomplete="given-name"></label>
+      <label>Nachname*<input name="Last Name" required maxlength="80" autocomplete="family-name"></label>
     </div>
     <div class="feld-reihe">
-      <label>E-Mail*<input type="email" name="email" required autocomplete="email"></label>
-      <label>Telefon<input type="tel" name="telefon" autocomplete="tel"></label>
+      <label>Firma*<input name="Company" required maxlength="200" autocomplete="organization"></label>
+      <label>E-Mail*<input type="email" name="Email" required maxlength="100" autocomplete="email"></label>
+    </div>
+    <div class="feld-reihe">
+      <label>Telefon<input type="tel" name="Phone" maxlength="30" autocomplete="tel"></label>
     </div>
     <fieldset>
       <legend>Ich nehme teil*</legend>
-      <label class="wahl"><input type="radio" name="teilnahme" value="vor-ort" required> Vor Ort in Frankfurt (ab 12:00 Uhr, mit Mittagessen)</label>
-      <label class="wahl"><input type="radio" name="teilnahme" value="remote"> Remote (Vorträge und Fragen, 14:00 bis 16:30 Uhr)</label>
+      <label class="wahl"><input type="radio" name="LEADCF6" value="Vor Ort" required> Vor Ort in Frankfurt (ab 12:00 Uhr, mit Mittagessen)</label>
+      <label class="wahl"><input type="radio" name="LEADCF6" value="Remote"> Remote (Vorträge und Fragen, 14:00 bis 16:30 Uhr)</label>
     </fieldset>
     <p class="remote-info">Remote dabei? Sehr gern! Den Einwahllink senden wir Ihnen in Kürze per E-Mail zu.</p>
-    <label class="wahl"><input type="checkbox" name="ausklang" value="ja"> Ich bin auch beim Ausklang ab 17:00 Uhr im Lokalbahnhof dabei</label>
-    <label class="wahl klein"><input type="checkbox" name="datenschutz" required> Ich bin einverstanden, dass CONTENSI meine Angaben zur Organisation der Veranstaltung verwendet.*</label>
+    <label class="wahl"><input type="checkbox" name="LEADCF51" value="on"> Ich bin auch beim Ausklang ab 17:00 Uhr im Lokalbahnhof dabei</label>
+    <label class="wahl klein"><input type="checkbox" required> Ich bin einverstanden, dass CONTENSI meine Angaben zur Organisation der Veranstaltung verwendet.*</label>
     <button class="btn" type="submit">Verbindlich anmelden</button>
   </form>
   <div class="anmeldung-danke" hidden>
-    <h3>Fast geschafft: Bitte senden Sie noch die E-Mail ab.</h3>
-    <p>Ihr E-Mail-Programm hat sich mit Ihrer Anmeldung geöffnet. Sobald Sie die E-Mail abschicken, ist Ihre Anmeldung bei uns. Wenn Sie remote teilnehmen, schicken wir Ihnen den Einwahllink in Kürze zu.</p>
-    <p class="klein">Es hat sich nichts geöffnet? Schreiben Sie uns einfach an <a href="mailto:projekt@contensi.com">projekt@contensi.com</a>.</p>
+    <h3>Danke, Ihre Anmeldung ist eingegangen!</h3>
+    <p>Sie erhalten in Kürze eine Bestätigung per E-Mail. Wenn Sie remote teilnehmen, schicken wir Ihnen den Einwahllink rechtzeitig vor dem Termin zu. Wir freuen uns auf Sie!</p>
+    <p class="klein">Keine Bestätigung erhalten? Schauen Sie bitte auch im Spam-Ordner nach oder schreiben Sie uns an <a href="mailto:projekt@contensi.com">projekt@contensi.com</a>.</p>
   </div>
 </section>
 <script>
-document.getElementById('anmeldung-form').addEventListener('submit', function (e) {
-  e.preventDefault();
-  var f = this, v = function (n) { return (f.elements[n] && f.elements[n].value || '').trim(); };
-  var teilnahme = f.querySelector('input[name=teilnahme]:checked').value === 'remote' ? 'Remote (14:00 bis 16:30 Uhr)' : 'Vor Ort in Frankfurt';
-  var ausklang = f.elements.ausklang.checked ? 'Ja' : 'Nein';
-  var text = 'Hiermit melde ich mich zum Storage & Network-Security Roundtable am 15.12.2026 an.\n\n' +
-    'Name: ' + v('name') + '\nFirma: ' + v('firma') + '\nE-Mail: ' + v('email') + '\nTelefon: ' + v('telefon') +
-    '\nTeilnahme: ' + teilnahme + '\nAusklang ab 17:00 Uhr: ' + ausklang + '\n';
-  window.location.href = 'mailto:projekt@contensi.com,customersuccess@contensi.com' +
-    '?subject=' + encodeURIComponent('Anmeldung Roundtable 15.12.2026: ' + v('name') + ', ' + v('firma')) +
-    '&body=' + encodeURIComponent(text);
-  f.hidden = true; f.nextElementSibling.hidden = false;
-});
+(function () {
+  var f = document.getElementById('anmeldung-form');
+  if (new URLSearchParams(window.location.search).has('angemeldet')) {
+    f.hidden = true; f.nextElementSibling.hidden = false;
+  }
+  f.addEventListener('submit', function () {
+    var b = f.querySelector('button[type=submit]');
+    b.disabled = true; b.textContent = 'Wird gesendet …';
+  });
+})();
 </script>
+<script src="https://crm.zohopublic.com/crm/WebFormServlet?rid=c4f01e7275d5e6f72f119171c1acc04f464b2949d6c243ae61dcc04d291446ce"></script>
 <style>
 .anmeldung{position:relative;margin:2rem 0;padding:2rem 2.25rem;background:var(--a-flaeche);border:1px solid var(--a-linie);border-radius:var(--radius)}
 .anmeldung::before,.anmeldung::after{content:"";position:absolute;width:14px;height:14px;border:solid var(--a-akzent)}
@@ -57,6 +69,7 @@ document.getElementById('anmeldung-form').addEventListener('submit', function (e
 .anmeldung .wahl input{margin-top:.3rem;accent-color:var(--a-akzent)}
 .anmeldung .klein{font-size:.8125rem;color:var(--a-leise)}
 .anmeldung .btn{justify-self:start;min-width:0}
+.anmeldung .btn:disabled{opacity:.6;cursor:wait}
 .anmeldung-danke h3{margin:0 0 .5rem}
 .anmeldung-danke .klein{font-size:.875rem;color:var(--a-leise)}
 .remote-info{margin:0;padding:.6rem .85rem;font-size:.875rem;color:var(--a-text);background:rgba(245,184,76,.08);border-left:3px solid #F5B84C;border-radius:var(--radius)}
