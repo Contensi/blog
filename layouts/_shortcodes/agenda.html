@@ -1,0 +1,21 @@
+<div class="agenda">
+  <div class="agenda-zeile"><span class="agenda-zeit">12:00</span><span>Ankommen vor Ort</span></div>
+  <div class="agenda-zeile"><span class="agenda-zeit">12:30</span><span>Gemeinsames Mittagessen</span></div>
+  <div class="agenda-remote">
+    <p class="agenda-remote-titel">Ab 14:00 Uhr auch remote dabei</p>
+    <div class="agenda-zeile"><span class="agenda-zeit">14:00</span><span>Vorträge zu Storage und Network-Security</span></div>
+    <div class="agenda-zeile"><span class="agenda-zeit">16:00</span><span>Fragen und offener Austausch</span></div>
+    <p class="agenda-remote-text">Vorträge und Fragerunde übertragen wir live. Sie können Ihre Fragen auch remote direkt stellen. Wir freuen uns sehr, wenn Sie sich zuschalten.</p>
+  </div>
+  <div class="agenda-zeile"><span class="agenda-zeit">ab 17:00</span><span>Ausklang im Restaurant Lokalbahnhof in Frankfurt-Sachsenhausen: Pop-up-Weihnachtsmarkt mit Lagerfeuer und Glühwein, danach gemeinsames Abendessen</span></div>
+</div>
+<style>
+.agenda{display:grid;gap:.25rem;margin:1.25rem 0}
+.agenda-zeile{display:flex;gap:1.25rem;padding:.6rem 0;border-bottom:1px solid var(--a-linie)}
+.agenda-zeit{flex:0 0 4.75rem;font-family:var(--mono);font-size:.9375rem;color:var(--a-akzent)}
+.agenda-remote{margin:.75rem 0;padding:1rem 1.25rem 1.1rem;background:rgba(245,184,76,.08);border:1px solid rgba(245,184,76,.55);border-left:3px solid #F5B84C;border-radius:var(--radius)}
+.agenda-remote .agenda-zeile{border-bottom-color:rgba(245,184,76,.25)}
+.agenda-remote .agenda-zeit{color:#F5B84C}
+.agenda-remote-titel{margin:0 0 .25rem;font-family:var(--mono);font-size:.8125rem;letter-spacing:.12em;text-transform:uppercase;color:#F5B84C}
+.agenda-remote-text{margin:.75rem 0 0;font-size:.9375rem;color:var(--a-text)}
+</style>

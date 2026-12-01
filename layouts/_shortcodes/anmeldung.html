@@ -1,0 +1,63 @@
+<section id="anmeldung" class="anmeldung">
+  <p class="kennung">Anmeldung · Roundtable 15.12.2026</p>
+  <form class="anmeldung-form" id="anmeldung-form">
+    <div class="feld-reihe">
+      <label>Vor- und Nachname*<input name="name" required autocomplete="name"></label>
+      <label>Firma*<input name="firma" required autocomplete="organization"></label>
+    </div>
+    <div class="feld-reihe">
+      <label>E-Mail*<input type="email" name="email" required autocomplete="email"></label>
+      <label>Telefon<input type="tel" name="telefon" autocomplete="tel"></label>
+    </div>
+    <fieldset>
+      <legend>Ich nehme teil*</legend>
+      <label class="wahl"><input type="radio" name="teilnahme" value="vor-ort" required> Vor Ort in Frankfurt (ab 12:00 Uhr, mit Mittagessen)</label>
+      <label class="wahl"><input type="radio" name="teilnahme" value="remote"> Remote (Vorträge und Fragen, 14:00 bis 16:30 Uhr)</label>
+    </fieldset>
+    <p class="remote-info">Remote dabei? Sehr gern! Den Einwahllink senden wir Ihnen in Kürze per E-Mail zu.</p>
+    <label class="wahl"><input type="checkbox" name="ausklang" value="ja"> Ich bin auch beim Ausklang ab 17:00 Uhr im Lokalbahnhof dabei</label>
+    <label class="wahl klein"><input type="checkbox" name="datenschutz" required> Ich bin einverstanden, dass CONTENSI meine Angaben zur Organisation der Veranstaltung verwendet.*</label>
+    <button class="btn" type="submit">Verbindlich anmelden</button>
+  </form>
+  <div class="anmeldung-danke" hidden>
+    <h3>Fast geschafft: Bitte senden Sie noch die E-Mail ab.</h3>
+    <p>Ihr E-Mail-Programm hat sich mit Ihrer Anmeldung geöffnet. Sobald Sie die E-Mail abschicken, ist Ihre Anmeldung bei uns. Wenn Sie remote teilnehmen, schicken wir Ihnen den Einwahllink in Kürze zu.</p>
+    <p class="klein">Es hat sich nichts geöffnet? Schreiben Sie uns einfach an <a href="mailto:projekt@contensi.com">projekt@contensi.com</a>.</p>
+  </div>
+</section>
+<script>
+document.getElementById('anmeldung-form').addEventListener('submit', function (e) {
+  e.preventDefault();
+  var f = this, v = function (n) { return (f.elements[n] && f.elements[n].value || '').trim(); };
+  var teilnahme = f.querySelector('input[name=teilnahme]:checked').value === 'remote' ? 'Remote (14:00 bis 16:30 Uhr)' : 'Vor Ort in Frankfurt';
+  var ausklang = f.elements.ausklang.checked ? 'Ja' : 'Nein';
+  var text = 'Hiermit melde ich mich zum Storage & Network-Security Roundtable am 15.12.2026 an.\n\n' +
+    'Name: ' + v('name') + '\nFirma: ' + v('firma') + '\nE-Mail: ' + v('email') + '\nTelefon: ' + v('telefon') +
+    '\nTeilnahme: ' + teilnahme + '\nAusklang ab 17:00 Uhr: ' + ausklang + '\n';
+  window.location.href = 'mailto:projekt@contensi.com,customersuccess@contensi.com' +
+    '?subject=' + encodeURIComponent('Anmeldung Roundtable 15.12.2026: ' + v('name') + ', ' + v('firma')) +
+    '&body=' + encodeURIComponent(text);
+  f.hidden = true; f.nextElementSibling.hidden = false;
+});
+</script>
+<style>
+.anmeldung{position:relative;margin:2rem 0;padding:2rem 2.25rem;background:var(--a-flaeche);border:1px solid var(--a-linie);border-radius:var(--radius)}
+.anmeldung::before,.anmeldung::after{content:"";position:absolute;width:14px;height:14px;border:solid var(--a-akzent)}
+.anmeldung::before{top:-1px;left:-1px;border-width:2px 0 0 2px}
+.anmeldung::after{right:-1px;bottom:-1px;border-width:0 2px 2px 0}
+.anmeldung-form{display:grid;gap:1rem}
+.feld-reihe{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+@media (max-width:640px){.feld-reihe{grid-template-columns:1fr}.anmeldung{padding:1.5rem 1.25rem}}
+.anmeldung label{display:grid;gap:.375rem;font-size:.9375rem;color:var(--a-text)}
+.anmeldung input[type=text],.anmeldung input:not([type]),.anmeldung input[type=email],.anmeldung input[type=tel]{font:inherit;color:var(--a-text);background:var(--a-tief);border:1px solid var(--a-linie);border-radius:var(--radius);padding:.7rem .85rem}
+.anmeldung input:focus{outline:2px solid var(--a-akzent);outline-offset:1px}
+.anmeldung fieldset{border:0;padding:0;margin:0;display:grid;gap:.5rem}
+.anmeldung legend{margin-bottom:.5rem;font-size:.9375rem}
+.anmeldung .wahl{display:flex;gap:.6rem;align-items:flex-start}
+.anmeldung .wahl input{margin-top:.3rem;accent-color:var(--a-akzent)}
+.anmeldung .klein{font-size:.8125rem;color:var(--a-leise)}
+.anmeldung .btn{justify-self:start;min-width:0}
+.anmeldung-danke h3{margin:0 0 .5rem}
+.anmeldung-danke .klein{font-size:.875rem;color:var(--a-leise)}
+.remote-info{margin:0;padding:.6rem .85rem;font-size:.875rem;color:var(--a-text);background:rgba(245,184,76,.08);border-left:3px solid #F5B84C;border-radius:var(--radius)}
+</style>
