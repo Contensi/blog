@@ -32,6 +32,6 @@ Huawei stellt die Räumlichkeiten und ist mit mehreren Experten zu beiden Themen
 
 ## Jetzt anmelden
 
-Die Plätze vor Ort sind begrenzt, remote ist Platz für alle. Kolleginnen und Kollegen aus der IT sind herzlich willkommen, melden Sie sie gern einzeln an.
+Die Plätze vor Ort sind begrenzt, remote ist Platz für alle. Kolleginnen und Kollegen aus der IT sind herzlich willkommen. Sie können sie direkt im Formular mit anmelden.
 
 {{< anmeldung >}}
