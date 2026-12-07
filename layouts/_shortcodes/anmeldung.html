@@ -2,9 +2,9 @@
   <p class="kennung">Anmeldung · Roundtable 15.12.2026</p>
   <form class="anmeldung-form" id="anmeldung-form" action="https://crm.zoho.com/crm/WebToLeadForm" method="POST" accept-charset="UTF-8">
     <!-- Zoho CRM Webformular "Roundtable 15.12.2026 Anmeldung": diese Felder nicht entfernen -->
-    <input type="hidden" name="xnQsjsdp" value="425d5517276501abda9b9872b5743ef9d489862c59621fcc967a8fd877ab5574">
+    <input type="hidden" name="xnQsjsdp" value="14037972b7e8add46869dbdc11f2a1ee51592bb160e7fe104a3662bb6b14c105">
     <input type="hidden" name="zc_gad" value="">
-    <input type="hidden" name="xmIwtLD" value="b10611056a9a0aff1332bbc486388f273a517a1c3de03c1cef283bb258d8be52c2b792d453cbf1301e9e07a9bff1c9b0">
+    <input type="hidden" name="xmIwtLD" value="58676788aa80868a6ab418789b862c41fe87f31a5940861fb7173749b143aba6b261650dc6ae91c66ecacc4690314d79">
     <input type="hidden" name="actionType" value="TGVhZHM=">
     <input type="hidden" name="returnURL" value="https://contensi.com/blog/roundtable-storage-security-2026/?angemeldet=1#anmeldung">
     <input type="hidden" name="Lead Source" value="Internal Seminar">
@@ -29,7 +29,15 @@
       <label class="wahl"><input type="radio" name="LEADCF6" value="Remote"> Remote (Vorträge und Fragen, 14:00 bis 16:30 Uhr)</label>
     </fieldset>
     <p class="remote-info">Remote dabei? Sehr gern! Den Einwahllink senden wir Ihnen in Kürze per E-Mail zu.</p>
-    <label class="wahl"><input type="checkbox" name="LEADCF51" value="on"> Ich bin auch beim Ausklang ab 17:00 Uhr im Lokalbahnhof dabei</label>
+    <label class="wahl"><input type="checkbox" id="begleitung-check"> Ich melde weitere Personen aus meinem Unternehmen mit an</label>
+    <div class="begleitung" id="begleitung" hidden>
+      <div class="feld-reihe">
+        <label>Anzahl weiterer Personen*<input type="number" name="LEADCF52" id="begleitung-anzahl" min="1" max="10" step="1" inputmode="numeric" disabled></label>
+      </div>
+      <label><span>Namen der weiteren Personen <span class="optional">(optional)</span></span><input name="LEADCF7" maxlength="255" placeholder="z. B. Max Muster, Erika Beispiel" disabled></label>
+      <p class="begleitung-hinweis" id="begleitung-hinweis">Die weiteren Personen nehmen wie Sie teil.</p>
+    </div>
+    <label class="wahl"><input type="checkbox" name="LEADCF51" value="on"> Ich bin (bzw. wir sind) auch beim Ausklang ab 17:00 Uhr im Lokalbahnhof dabei</label>
     <label class="wahl klein"><input type="checkbox" required> Ich bin einverstanden, dass CONTENSI meine Angaben zur Organisation der Veranstaltung verwendet.*</label>
     <button class="btn" type="submit">Verbindlich anmelden</button>
   </form>
@@ -45,6 +53,22 @@
   if (new URLSearchParams(window.location.search).has('angemeldet')) {
     f.hidden = true; f.nextElementSibling.hidden = false;
   }
+  var check = document.getElementById('begleitung-check'), box = document.getElementById('begleitung'),
+      anzahl = document.getElementById('begleitung-anzahl'), hinweis = document.getElementById('begleitung-hinweis');
+  function modus() {
+    var t = f.querySelector('input[name=LEADCF6]:checked');
+    hinweis.textContent = !t ? 'Die weiteren Personen nehmen wie Sie teil, also vor Ort oder remote.'
+      : t.value === 'Remote' ? 'Die weiteren Personen nehmen wie Sie remote teil.'
+      : 'Die weiteren Personen nehmen wie Sie vor Ort in Frankfurt teil (inklusive Mittagessen). Bitte beachten Sie, dass die Plätze vor Ort begrenzt sind.';
+  }
+  check.addEventListener('change', function () {
+    box.hidden = !check.checked;
+    box.querySelectorAll('input').forEach(function (i) { i.disabled = !check.checked; });
+    anzahl.required = check.checked;
+    if (check.checked) { modus(); anzahl.focus(); }
+  });
+  f.querySelectorAll('input[name=LEADCF6]').forEach(function (r) { r.addEventListener('change', modus); });
+  modus();
   f.addEventListener('submit', function () {
     var b = f.querySelector('button[type=submit]');
     b.disabled = true; b.textContent = 'Wird gesendet …';
@@ -72,5 +96,10 @@
 .anmeldung .btn:disabled{opacity:.6;cursor:wait}
 .anmeldung-danke h3{margin:0 0 .5rem}
 .anmeldung-danke .klein{font-size:.875rem;color:var(--a-leise)}
+.begleitung{display:grid;gap:1rem;margin-top:-.25rem;padding:1rem 1.1rem;border:1px solid var(--a-linie);border-left:3px solid var(--a-akzent);border-radius:var(--radius);background:rgba(10,21,35,.45)}
+.begleitung[hidden]{display:none}
+.anmeldung input[type=number]{font:inherit;color:var(--a-text);background:var(--a-tief);border:1px solid var(--a-linie);border-radius:var(--radius);padding:.7rem .85rem;max-width:9rem}
+.begleitung .optional{color:var(--a-leise);font-size:.8125rem}
+.begleitung-hinweis{margin:0;font-size:.8125rem;color:var(--a-leise)}
 .remote-info{margin:0;padding:.6rem .85rem;font-size:.875rem;color:var(--a-text);background:rgba(245,184,76,.08);border-left:3px solid #F5B84C;border-radius:var(--radius)}
 </style>
