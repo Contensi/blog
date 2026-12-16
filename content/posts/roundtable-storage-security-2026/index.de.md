@@ -29,9 +29,3 @@ Huawei stellt die Räumlichkeiten und ist mit mehreren Experten zu beiden Themen
 ## Agenda
 
 {{< agenda >}}
-
-## Jetzt anmelden
-
-Die Plätze vor Ort sind begrenzt, remote ist Platz für alle. Kolleginnen und Kollegen aus der IT sind herzlich willkommen. Sie können sie direkt im Formular mit anmelden.
-
-{{< anmeldung >}}
