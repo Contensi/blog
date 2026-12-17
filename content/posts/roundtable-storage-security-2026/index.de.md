@@ -1,31 +1,35 @@
 ---
-title: "Einladung: Storage & Network-Security Roundtable mit Contensi & Huawei"
-date: 2026-12-01
+title: "Storage & Network-Security Roundtable mit Contensi & Huawei"
+date: 2026-12-17
 author: "Nicole-Anastassia Schröder"
-description: "Roundtable für IT-Verantwortliche am 15.12.2026 in Frankfurt oder remote: Storage vorausschauend planen und vernetzte Infrastruktur sicher betreiben, gemeinsam mit Huawei."
-summary: "Storage vorausschauend planen und vernetzte Infrastruktur sicher betreiben: Am 15. Dezember laden wir gemeinsam mit Huawei zum offenen Austausch nach Frankfurt ein. Vor Ort mit Mittagessen und Weihnachtsmarkt-Ausklang oder ab 14:00 Uhr remote."
+description: "Rückblick auf unseren Roundtable mit Huawei am 15.12.2026 in Frankfurt: Storage vorausschauend planen und vernetzte Infrastruktur sicher betreiben."
+summary: "Am 15. Dezember waren IT-Verantwortliche bei Huawei in Frankfurt zu Gast. Im Mittelpunkt standen zwei Themen, die viele für 2027 beschäftigen: Storage vorausschauend planen und vernetzte Infrastruktur sicher betreiben."
 contact: jens-peter-reincke
 image: titelbild.jpg
 ---
 
 {{< figure src="titelbild.jpg" alt="Zwei Christbaumkugeln mit den Logos von CONTENSI und Huawei vor der nächtlichen Frankfurter Skyline am Main" >}}
 
-Zum Jahresende laden wir IT-Verantwortliche zu einem offenen Austausch ein, gemeinsam mit unserem Partner Huawei. Zwei Themen, die viele gerade für 2027 beschäftigen, Experten von Huawei und genug Zeit für Ihre Fragen. Sie kommen vor Ort nach Frankfurt oder schalten sich ab 14:00 Uhr remote zu. Wir freuen uns über beides.
+Zum Jahresende haben wir gemeinsam mit unserem Partner Huawei zu einem Roundtable eingeladen. Am 15. Dezember trafen wir uns mit IT-Verantwortlichen in den Räumen von Huawei am Westhafenplatz in Frankfurt. Die Idee dahinter: keine Verkaufsveranstaltung, sondern ein offener Austausch mit Zeit für Fragen.
 
-{{< eckdaten >}}
+Der Tag begann mit einem gemeinsamen Mittagessen. Danach ging es in die Vorträge der Huawei-Experten.
+
+{{< figure src="roundtable-vor-ort.jpg" alt="Teilnehmende am Konferenztisch im Goethe Meeting Room bei Huawei in Frankfurt, im Hintergrund ein Bildschirm und der Blick auf den Main" caption="Im Goethe Meeting Room bei Huawei in Frankfurt" >}}
 
 ## Die Vorträge
 
 **Storage: Beschaffung, Datensicherung und Betrieb vorausschauend planen**
 
-Steigende Kosten und längere Lieferzeiten machen die Infrastrukturplanung anspruchsvoller. Huawei gibt Einblicke in die Preis- und Liefersituation und stellt aktuelle Lösungsansätze vor: von All-Flash-Speicher für unterschiedliche Anwendungen über hochverfügbare Speicherarchitekturen bis zu Backup und Wiederherstellung. Weitere Themen sind der Schutz von Sicherungen vor Ransomware und die Wirtschaftlichkeit im laufenden Betrieb. Praxisbeispiele zeigen, wie Unternehmen diese Ansätze einsetzen.
+Steigende Kosten und längere Lieferzeiten machen die Planung von Infrastruktur derzeit anspruchsvoll. Huawei gab Einblicke in die aktuelle Preis- und Liefersituation. Danach ging es um konkrete Lösungsansätze: All-Flash-Speicher für unterschiedliche Anwendungen, hochverfügbare Speicherarchitekturen sowie Backup und Wiederherstellung. Ein Schwerpunkt lag darauf, wie sich Sicherungen gegen Ransomware schützen lassen und was das im laufenden Betrieb kostet.
 
 **Network-Security: Vernetzte Infrastruktur sicher und effizient betreiben**
 
-Netzwerk, Cloud und Sicherheit müssen im Betrieb zusammenspielen. Die Präsentation zeigt hierfür Ansätze wie zentral verwaltete Netzwerkkomponenten, SD-WAN und Sicherheitslösungen mit Firewall, Zero Trust Network Access und DDoS-Abwehr. Automatisierte Bereitstellung, offene Schnittstellen und proaktive Überwachung bilden weitere Anknüpfungspunkte, gerade für IT-Teams, die wachsende Umgebungen mit begrenzten Ressourcen betreuen.
+Im zweiten Vortrag ging es darum, wie Netzwerk, Cloud und Sicherheit im Alltag zusammenspielen. Themen waren zentral verwaltete Netzwerkkomponenten, SD-WAN, Firewalls, Zero Trust Network Access und DDoS-Abwehr. Dazu kamen automatisierte Bereitstellung und proaktive Überwachung, also Ansätze für IT-Teams, die wachsende Umgebungen mit begrenzten Ressourcen betreuen.
 
-Huawei stellt die Räumlichkeiten und ist mit mehreren Experten zu beiden Themen dabei. Für einige Kunden arbeiten wir bereits eng mit Huawei zusammen. Einen kleinen Eindruck davon gibt unser [Praxistest zu Storage, Failover und Ransomware-Schutz]({{< relref "huawei-oceanstor-poc-2026" >}}).
+Im Anschluss blieb Zeit für Fragen und den Austausch mit den Huawei-Experten.
 
-## Agenda
+## Danke
 
-{{< agenda >}}
+Ein herzliches Dankeschön an Huawei für die Gastfreundschaft und die Vorträge und an alle, die dabei waren.
+
+Wenn Sie nicht dabei sein konnten oder nach dem Roundtable Fragen zu Storage oder Netzwerksicherheit haben, sprechen Sie uns gerne an. Wir schauen uns Ihre Umgebung in Ruhe gemeinsam mit Ihnen an. Einen Eindruck von unserer Zusammenarbeit mit Huawei gibt auch unser [Praxistest zu Storage, Failover und Ransomware-Schutz]({{< relref "huawei-oceanstor-poc-2026" >}}).
